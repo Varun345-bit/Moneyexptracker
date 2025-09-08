@@ -2,6 +2,7 @@ import AddNewRecord from '@/app/components/AddNewRecord ';
 import AIInsights from '@/app/components/AIInsights';
 import ExpenseStats from '@/app/components/ExpenseStats';
 import Guest from '@/app/components/Guest';
+import DougnutChart from '@/app/components/Dougnutchart'
 import RecordChart from '@/app/components/RecordChart';
 import RecordHistory from '@/app/components/RecordHistory';
 import { currentUser } from '@clerk/nextjs/server';
@@ -87,7 +88,9 @@ export default async function HomePage() {
         <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-6">
           <AIInsights />
           <RecordHistory />
+          <DougnutChart />
         </div>
+        
       </div>
     </main>
   );

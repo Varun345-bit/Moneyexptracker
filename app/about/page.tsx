@@ -53,7 +53,7 @@ const AboutPage = () => {
             <span className='text-sky-600 dark:text-sky-400'>AI</span>
           </h2>
           <p className='text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed max-w-3xl mx-auto'>
-            At ExpenseTracker AI, we leverage cutting-edge artificial
+            At MoneyExp tracker, we leverage cutting-edge artificial
             intelligence to revolutionize how individuals achieve financial
             wellness. Our AI analyzes your spending patterns to deliver
             personalized recommendations and actionable insights that lead to
@@ -185,7 +185,7 @@ const AboutPage = () => {
           <div className='grid grid-cols-1 md:grid-cols-2 gap-12 items-center'>
             <div className='space-y-6'>
               <p className='text-lg text-gray-600 dark:text-gray-400 leading-relaxed'>
-                ExpenseTracker AI was born from the vision of creating truly
+                MoneyExp Tracker AI was born from the vision of creating truly
                 intelligent financial management tools. Our team of financial
                 experts, data scientists, and technologists came together to
                 solve a critical problem: making personal finance management
