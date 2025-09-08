@@ -12,28 +12,26 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 model User {
-  id        String    @id @default(uuid())
-  clerkId  String    @unique
-  email     String    @unique
+  id        String   @id @default(uuid())
+  clerkUserId String   @unique
+  email     String   @unique
   name      String?
-  imageUrl     String?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  expenses Expense[]
-} 
- model Expense {
-  id          String    @id @default(uuid())
-  text        String
-  amount      Float
-  description String?
-  date        DateTime @default(now())
-  category    String @default("Other")
-  userId      String
-  createdAt   DateTime  @default(now())
-  // updatedAt   DateTime  @updatedAt
+  imageUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Records  Record[]
+}
 
-  user User @relation(fields: [userId], references: [clerkId], onDelete: Cascade)
-
+model Record {
+  id        String   @id @default(uuid())
+  text      String
+  amount    Float
+  category  String @default("Other")
+  date      DateTime @default(now())
+  userId    String
+  user      User    @relation(fields: [userId], references: [clerkUserId], onDelete: Cascade)
+  createdAt DateTime @default(now())
   @@index([userId])
-  }
+}

@@ -35,8 +35,8 @@ export default function Navbar() {
                 </span>
               </div>
               <span className='text-sm sm:text-base md:text-lg lg:text-xl font-bold bg-gradient-to-r from-sky-300 via-sky-500 to-blue-600 bg-clip-text text-transparent'>
-                <span className='hidden sm:inline'>MoneyExpTracker</span>
-                <span className='sm:hidden'>Moneyexptracker</span>
+                <span className='hidden sm:inline'>MoneyExp Tracker</span>
+                <span className='sm:hidden'>Moneyexp tracker</span>
               </span>
             </Link>
           </div>
