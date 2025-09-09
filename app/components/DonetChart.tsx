@@ -50,7 +50,7 @@ const DoughnutChart = ({ records }: { records: Record[] }) => {
       legend: {
         position: 'bottom' as const,
         labels: {
-          color: '#374151', // dark gray for light mode
+          color: 'lightgray', // dark gray for light mode
         },
       },
       tooltip: {

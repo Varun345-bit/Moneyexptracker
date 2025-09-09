@@ -11,8 +11,8 @@ const Footer = () => {
           {/* Logo and Tagline */}
           <div className='text-center md:text-left'>
             <div className='inline-flex items-center gap-2 mb-4'>
-              <div className='w-15 h-15 bg-gradient-to-br from-blue-500 via-sky-500 to-teal-500 rounded-xl flex items-center justify-center shadow-lg'>
-                <span className='text-white text-lg'>💰</span> 
+              <div className='w-20 h-20 bg-gradient-to-br from-blue-700 via-sky-700 to-teal-500 rounded-full flex items-center justify-center shadow-lg'>
+                <img src= 'exp-tracker-high-resolution-logo-transparent (1).png' alt='logo' />
               </div>
               <h2 className='text-xl font-bold bg-gradient-to-r from-sky-300 via-sky-500 to-blue-600 bg-clip-text text-transparent'>
               MoneyExpTracker
