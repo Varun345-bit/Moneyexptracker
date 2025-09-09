@@ -19,7 +19,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className='sticky top-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-600/50 shadow-lg shadow-gray-900/5 dark:shadow-black/30'>
+    <nav className='sticky top-0 z-50 bg-blue-300/30 dark:bg-gray-900/95 backdrop-blur-xl border-b border-gray-200/50 dark:border-gray-600/50 shadow-lg shadow-gray-900/5 dark:shadow-black/30'>
       <div className='max-w-7xl mx-auto px-3 sm:px-6 lg:px-8'>
         <div className='flex items-center justify-between h-14 sm:h-16'>
           {/* Logo Section */}
@@ -29,7 +29,7 @@ export default function Navbar() {
               className='flex items-center gap-2 sm:gap-2 flex-shrink-0 group transition-all duration-300 hover:scale-105'
               onClick={closeMobileMenu}
             >
-              <div className='w-13 h-13 bg-gradient-to-br from-blue-700 via-sky-700 to-teal-500 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:rotate-3'>
+              <div className='w-10 h-10 bg-gradient-to-br from-blue-700 via-sky-700 to-teal-500 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:rotate-3'>
                 <span className='text-white text-xs sm:text-sm md:text-lg font-bold'>
                   <img src= 'exp-tracker-high-resolution-logo-transparent (1).png' alt='logo' />
                 </span>
@@ -45,7 +45,7 @@ export default function Navbar() {
           <div className='hidden md:flex items-center space-x-3'>
             <Link
               href='/'
-              className='relative text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 group'
+              className='relative text-gray-700 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-blue-500/50 dark:hover:bg-blue-900/20 group'
             >
               <span className='relative z-10'>Home</span>
               <div className='absolute inset-0 bg-gradient-to-r from-blue-500/10 to-sky-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>
@@ -53,7 +53,7 @@ export default function Navbar() {
 
             <Link
               href='/about'
-              className='relative text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 group'
+              className='relative text-gray-700 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-blue-500/50 dark:hover:bg-blue-900/20 group'
             >
               <span className='relative z-10'>About</span>
               <div className='absolute inset-0 bg-gradient-to-r from-blue-500/10 to-sky-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>
@@ -61,7 +61,7 @@ export default function Navbar() {
 
             <Link
               href='/contact'
-              className='relative text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-blue-50/50 dark:hover:bg-blue-900/20 group'
+              className='relative text-gray-700 dark:text-gray-300 hover:text-blue-700 dark:hover:text-blue-400 px-3 lg:px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-blue-500/50 dark:hover:bg-blue-900/20 group'
             >
               <span className='relative z-10'>Contact</span>
               <div className='absolute inset-0 bg-gradient-to-r from-blue-500/10 to-sky-500/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>

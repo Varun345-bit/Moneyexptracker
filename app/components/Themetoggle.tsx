@@ -23,7 +23,7 @@ export default function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className='relative w-14 h-8 bg-gradient-to-r from-emerald-200/80 to-green-200/80 dark:from-emerald-900/80 dark:to-green-900/80 hover:from-emerald-300/80 hover:to-green-300/80 dark:hover:from-emerald-800/80 dark:hover:to-green-800/80 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl border border-emerald-200/50 dark:border-emerald-700/50 transition-all duration-300 group'
+      className='relative w-14 h-8 bg-gradient-to-r from-blue-200/80 to-sky-200/80 dark:from-blue-900/80 dark:to-sky-900/80 hover:from-blue-300/80 hover:to-sky-300/80 dark:hover:from-blue-800/80 dark:hover:to-sky-800/80 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl border border-blue-200/50 dark:border-blue-700/50 transition-all duration-300 group'
       title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >
       {/* Toggle Track */}
