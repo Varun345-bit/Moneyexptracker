@@ -69,7 +69,7 @@ export default function Navbar() {
           </div>
 
           {/* Right Section */}
-          <div className='flex items-center space-x-1 sm:space-x-2'>
+          <div className='flex items-center space-x-3 sm:space-x-2'>
             {/* Theme Toggle */}
             <div className='p-0.5 sm:p-1'>
               <ThemeToggle />
