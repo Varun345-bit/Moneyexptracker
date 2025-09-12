@@ -1,6 +1,7 @@
 import getRecords from '@/app/actions/getRecords';
 import DoughnutChart from '@/app/components/DonetChart';
 import BudgetCalculator from '@/app/components/BudgetCalculator';
+import { Record as ExpenseRecord } from '@/types/Records'; // 👈 alias to avoid conflict
 
 const RecordChart = async () => {
   const { records, error } = await getRecords();
@@ -25,7 +26,7 @@ const RecordChart = async () => {
 
   // ✅ Treat all records as expenses
   const totalExpenses = records.reduce(
-    (sum: number, r: Record) => sum + (Number(r.amount) || 0),
+    (sum: number, r: ExpenseRecord) => sum + (Number(r.amount) || 0),
     0
   );
 
@@ -48,22 +49,24 @@ const RecordChart = async () => {
 
       {/* Two-column layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Left side: Budget Calculator */}
+        {/* Left side: Chart */}
         <div className="bg-white dark:bg-gray-900 p-4 rounded-xl shadow flex flex-col items-center justify-center">
           <div className="mb-4 w-full">
             <DoughnutChart records={records} />
           </div>
-          </div>
-        {/* Right side: Chart + Totals */}
-        <div> 
+        </div>
+
+        {/* Right side: Totals + Calculator */}
+        <div>
           <div className="p-4 bg-red-50 dark:bg-red-900/30 rounded-xl shadow text-center w-full">
             <p className="text-sm text-gray-600 dark:text-gray-400">Total Expenses</p>
             <p className="text-2xl font-bold text-red-600 dark:text-red-400">
               ${totalExpenses.toLocaleString()}
             </p>
-          </div><br/>
-          <BudgetCalculator defaultIncome={0} defaultExpenses={totalExpenses} />
           </div>
+          <br />
+          <BudgetCalculator defaultIncome={0} defaultExpenses={totalExpenses} />
+        </div>
       </div>
     </div>
   );
