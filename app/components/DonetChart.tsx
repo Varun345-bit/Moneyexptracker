@@ -5,6 +5,7 @@ import {
   ArcElement,
   Tooltip,
   Legend,
+  TooltipItem,
 } from 'chart.js';
 import { Record } from '@/types/Records';
 
@@ -55,8 +56,8 @@ const DoughnutChart = ({ records }: { records: Record[] }) => {
       },
       tooltip: {
         callbacks: {
-          label: (tooltipItem: any) => {
-            const value = tooltipItem.raw;
+          label: (tooltipItem: TooltipItem<'doughnut'>) => {
+            const value = tooltipItem.raw as number;
             return ` $${value.toFixed(2)}`;
           },
         },
