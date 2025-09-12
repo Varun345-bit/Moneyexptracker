@@ -92,7 +92,7 @@ const Guest = () => {
         </span>
       </h2>
       <p className='text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-2 sm:px-0'>
-        Everything you need to know about ExpenseTracker AI and how it can
+        Everything you need to know about Moneyexp tracker and how it can
         transform your financial management.
       </p>
     </div>
@@ -177,7 +177,7 @@ const Guest = () => {
       </h2>
       <p className='text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-2 sm:px-0'>
         Join thousands of satisfied users who have transformed their
-        financial habits with ExpenseTracker AI.
+        financial habits with Moneyexp tracker.
       </p>
     </div>
 
