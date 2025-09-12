@@ -25,7 +25,7 @@ const RecordChart = async () => {
 
   // ✅ Treat all records as expenses
   const totalExpenses = records.reduce(
-    (sum: number, r: any) => sum + (Number(r.amount) || 0),
+    (sum: number, r: Record) => sum + (Number(r.amount) || 0),
     0
   );
 
