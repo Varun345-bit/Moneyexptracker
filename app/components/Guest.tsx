@@ -15,7 +15,7 @@ const Guest = () => {
             <span className='sm:hidden'>AI Financial Management</span>
           </div>
           <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-gray-100 leading-tight'>
-            Welcome to{' '}
+            Take control of your{' '}
             <span className='bg-gradient-to-r from-blue-600 via-sky-500 to-indigo-500 bg-clip-text text-transparent'>
            <br/> Moneyexp tracker
             </span>
@@ -109,7 +109,7 @@ const Guest = () => {
               What is  Moneyexp tracker?
             </h3>
             <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed'>
-            Moneyexp tracker is an intelligent financial management
+              Moneyexp tracker is an intelligent financial management
               tool that uses artificial intelligence to help you monitor
               your spending patterns, get smart category suggestions, and
               receive personalized insights to improve your financial
@@ -149,10 +149,9 @@ const Guest = () => {
               Is Moneyexp tracker free?
             </h3>
             <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed'>
-              Yes,  Moneyexp tracker offers a free plan with basic AI
-              features including smart categorization and insights.
-              Premium plans are available for advanced AI analytics and
-              unlimited AI interactions.
+                Yes! You can use the free version with smart categorization and
+                insights. Upgrade to premium for advanced analytics and
+                unlimited AI interactions.
             </p>
           </div>
         </div>
@@ -200,9 +199,8 @@ const Guest = () => {
             </div>
           </div>
           <p className='text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4'>
-            &ldquo; Moneyexp tracker has completely transformed my
-            budgeting. The AI insights are incredibly helpful and I now
-            have full control over my finances!&rdquo;
+          &ldquo;The auto categorization and insights are spot-on. It has
+                helped me cut down on unnecessary expenses.&rdquo;
           </p>
           <div className='flex text-blue-500 text-xs sm:text-sm'>
             ⭐⭐⭐⭐⭐
@@ -227,9 +225,8 @@ const Guest = () => {
             </div>
           </div>
           <p className='text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed mb-4'>
-            &ldquo;The AI-powered insights from  Moneyexp tracker have helped
-            me identify and reduce unnecessary spending. The smart
-            categorization is amazing!&rdquo;
+          &ldquo;Beautiful UI, smart features, and the AI actually helps
+                me make better choices with money.&rdquo;
           </p>
           <div className='flex text-blue-500 text-xs sm:text-sm'>
             ⭐⭐⭐⭐⭐
