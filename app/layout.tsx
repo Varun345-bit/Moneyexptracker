@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'MoneyEXP Tracker - Smart Financial Managements',
+  title: 'MoneyEXP-Tracker - Smart Financial Managements',
   description:
     'AI-powered expense tracking app with intelligent insights, smart categorization, and personalized financial recommendations',
 };
