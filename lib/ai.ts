@@ -12,7 +12,7 @@ const openai = new OpenAI({
   baseURL: 'https://openrouter.ai/api/v1',
   apiKey: process.env.OPENROUTER_API_KEY || process.env.OPENAI_API_KEY,
   defaultHeaders: {
-    'HTTP-Referer': process.env.NEXT_PUBLIC_APP_URL || 'moneyexptracker.vercel.app',
+    'HTTP-Referer': process.env.NEXT_PUBLIC_APP_URL || 'https://moneyexptracker.vercel.app',
     'X-Title': 'ExpenseTracker AI',
   },
 });
