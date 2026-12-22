@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { getAIInsights } from '@/app/actions/getAIInsights';
 import { generateInsightAnswer } from '@/app/actions/generateInsightAnswer';
 
@@ -21,7 +21,7 @@ interface AIAnswer {
 
 const AIInsights = () => {
   const [insights, setInsights] = useState<InsightData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [aiAnswers, setAiAnswers] = useState<AIAnswer[]>([]);
 
@@ -99,10 +99,6 @@ const AIInsights = () => {
     }
   };
 
-  useEffect(() => {
-    loadInsights();
-  }, []);
-
   const getInsightIcon = (type: string) => {
     switch (type) {
       case 'warning':
@@ -163,6 +159,22 @@ const AIInsights = () => {
 
     return lastUpdated.toLocaleDateString();
   };
+
+  if (!isLoading && insights.length === 0) {
+    return (
+      <div className='bg-white/80 dark:bg-gray-800/80 p-6 rounded-2xl shadow-xl border border-gray-100/50 dark:border-gray-700/50 text-center'>
+        <h3 className='text-lg font-bold text-gray-900 dark:text-gray-100 mb-3'>
+          AI Insights
+        </h3>
+        <button
+          onClick={loadInsights}
+          className='px-4 py-2 bg-gradient-to-r from-blue-600 via-sky-500 to-teal-500 text-white rounded-lg font-medium text-sm shadow-lg'
+        >
+          Get AI Insights
+        </button>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
