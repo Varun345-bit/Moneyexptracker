@@ -81,7 +81,7 @@ export async function generateExpenseInsights(
         },
       ],
       temperature: 0.7,
-      max_tokens: 1000,
+      max_tokens: 4000,
     });
 
     const response = completion.choices[0].message.content;
@@ -102,7 +102,12 @@ export async function generateExpenseInsights(
     }
 
     // Parse AI response
-    const insights = JSON.parse(cleanedResponse);
+    const insights = JSON.parse(
+      cleanedResponse.slice(
+        cleanedResponse.indexOf('['),
+        cleanedResponse.lastIndexOf(']') + 1
+      )
+    );
 
     // Add IDs and ensure proper format
     const formattedInsights = insights.map(
@@ -151,7 +156,7 @@ export async function categorizeExpense(description: string): Promise<string> {
         },
       ],
       temperature: 0.1,
-      max_tokens: 20,
+      max_tokens: 1000,
     });
 
     const category = completion.choices[0].message.content?.trim();
@@ -215,7 +220,7 @@ export async function generateAIAnswer(
         },
       ],
       temperature: 0.7,
-      max_tokens: 200,
+      max_tokens: 2000,
     });
 
     const response = completion.choices[0].message.content;
