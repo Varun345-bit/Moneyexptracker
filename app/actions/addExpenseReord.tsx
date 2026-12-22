@@ -38,6 +38,16 @@ async function addExpenseRecord(formData: FormData): Promise<RecordResult> {
   const amount: number = parseFloat(amountValue.toString());
   const category: string = categoryValue.toString();
 
+  if (!(amount > 0 && amount <= 1000000)) {
+    return { error: 'Amount must be more than 0 and at most 10,00,000' };
+  }
+
+  // Latest date that is "today" anywhere in the world (UTC+14)
+  const latest = new Date(Date.now() + 14 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (dateValue.toString() > latest) {
+    return { error: 'Date cannot be in the future' };
+  }
+
   let date: string;
   try {
     const inputDate = dateValue.toString();

@@ -1,4 +1,5 @@
 'use client';
+import { Money } from '../lib/currency';
 import { useState } from 'react';
 import { Record } from '@/types/Records';
 import deleteRecord from '@/app/actions/deleteRecord';
@@ -83,7 +84,7 @@ const RecordItem = ({ record }: { record: Record }) => {
               {new Date(record?.date).toLocaleDateString()}
             </span>
             <span className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
-              ${record?.amount.toFixed(2)}
+              <Money value={record?.amount} />
             </span>
           </div>
 

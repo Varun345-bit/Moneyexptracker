@@ -1,3 +1,4 @@
+import { Converter, CurrencySelect } from '@/app/components/CurrencyTools';
 import { Manrope } from 'next/font/google';
 import AddNewRecord from '@/app/components/AddNewRecord ';
 import AIInsights from '@/app/components/AIInsights';
@@ -37,17 +38,23 @@ export default async function HomePage() {
             Hi {user.firstName || 'there'} <span className='wave inline-block'>👋</span>
           </h1>
           <p className='relative mt-2 text-[#10261F]/70 dark:text-white/70'>Here is where your money went.</p>
+          <CurrencySelect />
         </header>
-        <div className='grid items-start gap-6 lg:grid-cols-3'>
-          <div className={`rise min-w-0 space-y-6 lg:col-span-2 ${cards}`}>
+        <div className='rise space-y-6'>
+          <div className={cards}>
             <ExpenseStats />
-            <RecordChart />
-            <RecordHistory />
           </div>
-          <div className={`rise min-w-0 space-y-6 ${cards}`}>
+          <div className={`grid items-start gap-6 lg:grid-cols-2 [&>*]:min-w-0 ${cards}`}>
             <AddNewRecord />
+            <RecordChart />
+          </div>
+          <div className={`grid items-start gap-6 lg:grid-cols-2 [&>*]:min-w-0 ${cards}`}>
+            <RecordHistory />
             <DougnutChart />
+          </div>
+          <div className={`space-y-6 ${cards}`}>
             <AIInsights />
+            <Converter />
           </div>
         </div>
       </div>

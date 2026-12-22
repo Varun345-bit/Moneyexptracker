@@ -1,5 +1,6 @@
 'use client';
 
+import { money } from '../lib/currency';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -170,7 +171,7 @@ const BarChart = ({ records }: { records: Record[] }) => {
               item.categories.length > 1
                 ? `Categories: ${item.categories.join(', ')}`
                 : `Category: ${item.categories[0]}`;
-            return [`Total: $${item.amount.toFixed(2)}`, categoriesText];
+            return [`Total: ${money(item.amount)}`, categoriesText];
           },
         },
       },
@@ -214,7 +215,7 @@ const BarChart = ({ records }: { records: Record[] }) => {
           },
           color: isDark ? '#9ca3af' : '#7f8c8d', // Gray y-axis labels
           callback: function (value: string | number) {
-            return '$' + value; // Add dollar sign to y-axis labels
+            return money(Number(value)); // Add dollar sign to y-axis labels
           },
         },
         grid: {

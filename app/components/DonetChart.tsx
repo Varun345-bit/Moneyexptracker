@@ -1,4 +1,5 @@
 'use client';
+import { money } from '../lib/currency';
 import { Doughnut } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -58,7 +59,7 @@ const DoughnutChart = ({ records }: { records: Record[] }) => {
         callbacks: {
           label: (tooltipItem: TooltipItem<'doughnut'>) => {
             const value = tooltipItem.raw as number;
-            return ` $${value.toFixed(2)}`;
+            return ` ${money(value)}`;
           },
         },
       },
