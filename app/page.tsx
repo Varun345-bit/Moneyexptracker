@@ -49,11 +49,11 @@ export default async function HomePage() {
             <RecordChart />
           </div>
           <div className={`grid items-start gap-6 lg:grid-cols-2 [&>*]:min-w-0 ${cards}`}>
-            <RecordHistory />
+             <AIInsights />
             <DougnutChart />
           </div>
           <div className={`space-y-6 ${cards}`}>
-            <AIInsights />
+            <RecordHistory />
             <Converter />
           </div>
         </div>
