@@ -1,237 +1,73 @@
 'use client';
 
-const ContactPage = () => {
+import { FormEvent } from 'react';
+
+// Change this to the email you want visitors to use
+const EMAIL = 'your-email@example.com';
+
+const css = `
+  .c-orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; animation: c-drift 11s ease-in-out infinite alternate; }
+  .c-rise { animation: c-rise .8s ease-out both; }
+  @keyframes c-drift { to { transform: translate(120px, -60px) scale(1.25); } }
+  @keyframes c-rise { from { opacity: 0; transform: translateY(28px); } }
+  @media (prefers-reduced-motion: reduce) { .c-orb, .c-rise { animation: none; } }
+`;
+
+const field =
+  'w-full border border-black/20 dark:border-white/20 bg-white dark:bg-white/5 px-4 py-3 text-[#10261F] dark:text-white outline-none transition focus:border-[#3DDCB0]';
+
+export default function ContactPage() {
+  const send = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent(`Moneyexp message from ${data.get('name')}`);
+    const body = encodeURIComponent(String(data.get('message')));
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  };
+
   return (
-    <div className='font-sans bg-gradient-to-br from-gray-50 via-white to-sky-50 dark:from-gray-900 dark:via-gray-800 dark:to-sky-900/20 text-gray-800 dark:text-gray-200 transition-all duration-300 min-h-screen'>
-      {/* Hero Section */}
-      <section className='relative overflow-hidden flex flex-col items-center justify-center text-center py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-8 bg-gradient-to-br from-sky-500/10 via-blue-500/5 to-indigo-500/10 dark:from-sky-900/30 dark:via-blue-900/20 dark:to-indigo-900/30'>
-        <div className='absolute inset-0 bg-grid-pattern opacity-5 dark:opacity-10'></div>
-        <div className='relative z-10 max-w-4xl mx-auto w-full'>
-          <div className='inline-flex items-center gap-2 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium mb-4 sm:mb-6 shadow-lg'>
-            <span className='w-1.5 h-1.5 sm:w-2 sm:h-2 bg-sky-500 dark:bg-sky-400 rounded-full animate-pulse'></span>
-            Get in Touch
-          </div>
-          <h1 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-gray-100 leading-tight'>
-            Contact{' '}
-            <span className='bg-gradient-to-r from-sky-600 via-blue-500 to-indigo-500 bg-clip-text text-transparent'>
-              <br/>MoneyExp TRACKER
-            </span>
-          </h1>
-          <p className='text-base sm:text-lg md:text-xl lg:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed px-2 sm:px-0'>
-            Have questions about AI-powered tracking or need help?
-            We&#39;re here to assist you with intelligent financial management.
+    <div className='relative overflow-hidden bg-[#DFF5E9] bg-[linear-gradient(#0f7a551f_1px,transparent_1px),linear-gradient(90deg,#0f7a551f_1px,transparent_1px)] bg-[size:32px_32px] dark:bg-none dark:bg-[#07100E] text-[#10261F] dark:text-white'>
+      <style>{css}</style>
+      <div aria-hidden className='c-orb left-0 bottom-0 h-72 w-72 bg-[#3DDCB0]' />
+      <div aria-hidden className='c-orb right-10 top-10 h-72 w-72 bg-[#FF7A7A]' />
+      <div className='relative mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-2'>
+        <div className='c-rise'>
+          <h2 className='text-4xl font-extrabold'>
+            Say <span className='text-[#0F7A55] dark:text-[#3DDCB0]'>hello</span>
+          </h2>
+          <p className='mt-4 max-w-md text-[#10261F]/70 dark:text-white/70'>
+            Found a bug or have an idea? Send a message.
           </p>
-          <div className='mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-2 sm:px-0'>
-            <a
-              href='mailto:support@expensetracker-ai.com'
-              className='group relative overflow-hidden bg-gradient-to-r from-sky-600 via-blue-500 to-indigo-500 hover:from-sky-700 hover:via-blue-600 hover:to-indigo-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-semibold shadow-2xl hover:shadow-3xl transition-all duration-200 transform hover:-translate-y-0.5'
-            >
-              <span className='relative z-10 flex items-center justify-center gap-2'>
-                Send us an Email
-                <span className='text-lg'>✉️</span>
-              </span>
-              <div className='absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>
-            </a>
-            <a
-              href='tel:+1234567890'
-              className='group border-2 border-sky-500/20 dark:border-sky-400/20 text-sky-600 dark:text-sky-300 hover:bg-sky-50 dark:hover:bg-sky-900/20 px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl font-semibold transition-all duration-200 backdrop-blur-sm flex items-center justify-center gap-2'
-            >
-              Call Us
-              <span className='text-lg'>📞</span>
-            </a>
-          </div>
+          <a href={`mailto:${EMAIL}`} className='mt-6 block font-bold hover:text-[#0F7A55] dark:hover:text-[#3DDCB0]'>
+            {EMAIL}
+          </a>
+          <a href='https://github.com/Varun345-bit' target='_blank' rel='noreferrer' className='mt-2 block font-bold hover:text-[#0F7A55] dark:hover:text-[#3DDCB0]'>
+            GitHub
+          </a>
         </div>
-      </section>
-
-      {/* Contact Information Section */}
-      <section className='py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm relative overflow-hidden'>
-        <div className='absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500'></div>
-        <div className='max-w-6xl mx-auto'>
-          <div className='text-center mb-10 sm:mb-12 md:mb-16'>
-            <div className='inline-flex items-center gap-2 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 px-3 py-1 rounded-full text-xs sm:text-sm font-medium mb-4 sm:mb-6'>
-              <span className='w-1.5 h-1.5 bg-sky-500 dark:bg-sky-400 rounded-full'></span>
-              Contact Information
+        <form onSubmit={send} className='c-rise space-y-4' style={{ animationDelay: '.15s' }}>
+          <input name='name' required placeholder='Your name' aria-label='Your name' className={field} />
+          <textarea name='message' required rows={5} placeholder='Your message' aria-label='Your message' className={field} />
+          <button className='bg-[#3DDCB0] px-8 py-3 font-bold text-[#07100E] transition hover:-translate-y-1 hover:bg-[#0F7A55] hover:text-white dark:hover:bg-white dark:hover:text-[#07100E]'>
+            Open in email app
+          </button>
+        </form>
+      </div>
+      <div className='relative mx-auto max-w-6xl px-5 pb-20'>
+        <h2 className='text-2xl font-extrabold'>Before you write</h2>
+        <div className='mt-6 grid gap-5 md:grid-cols-3'>
+          {[
+            ['Reporting a bug', 'Say what you clicked, what happened and which device you used.'],
+            ['Suggesting a feature', 'Describe the problem it would solve for you.'],
+            ['Your privacy', 'Never send passwords or bank details.'],
+          ].map(([title, text]) => (
+            <div key={title} className='c-rise border border-black/15 dark:border-white/15 p-6 bg-white shadow-[6px_6px_0_#10261F] dark:bg-transparent dark:shadow-none transition hover:-translate-y-2 hover:border-[#3DDCB0]'>
+              <h3 className='font-bold text-[#0F7A55] dark:text-[#3DDCB0]'>{title}</h3>
+              <p className='mt-2 text-sm text-[#10261F]/70 dark:text-white/70'>{text}</p>
             </div>
-            <h2 className='text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-gray-100 px-2 sm:px-0'>
-              Multiple Ways to{' '}
-              <span className='text-sky-600 dark:text-sky-400'>
-                Connect
-              </span>
-            </h2>
-            <p className='text-sm sm:text-base md:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-2 sm:px-0'>
-              Choose the most convenient way to reach out to us.
-            </p>
-          </div>
-
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8'>
-            {/* Email */}
-            <div className='group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 sm:p-8 rounded-xl sm:rounded-2xl shadow-xl border border-gray-100/50 dark:border-gray-700/50 hover:shadow-2xl transition-all duration-200 hover:-translate-y-1 text-center'>
-              <div className='absolute inset-0 bg-gradient-to-br from-sky-500/5 to-blue-500/5 rounded-xl sm:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>
-              <div className='relative z-10'>
-                <div className='w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-500 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg mb-4 sm:mb-6 mx-auto'>
-                  <span className='text-white text-lg sm:text-xl'>✉️</span>
-                </div>
-                <h3 className='text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-900 dark:text-gray-100'>
-                  Email Support
-                </h3>
-                <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-3 sm:mb-4 leading-relaxed'>
-                  Get detailed assistance with your questions. We typically
-                  respond within 24 hours.
-                </p>
-                <a
-                  href='mailto:support@expensetracker-ai.com'
-                  className='inline-flex items-center gap-2 text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 font-medium transition-colors duration-200 text-sm sm:text-base break-all sm:break-normal'
-                >
-                  <span className='hidden sm:inline'>support@moneyexptracker.com</span>
-                  <span className='sm:hidden'>Email Us</span>
-                  <span className='text-sm'>→</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Phone */}
-            <div className='group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 sm:p-8 rounded-xl sm:rounded-2xl shadow-xl border border-gray-100/50 dark:border-gray-700/50 hover:shadow-2xl transition-all duration-200 hover:-translate-y-1 text-center'>
-              <div className='absolute inset-0 bg-gradient-to-br from-blue-500/5 to-indigo-500/5 rounded-xl sm:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>
-              <div className='relative z-10'>
-                <div className='w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-sky-600 via-blue-500 to-indigo-500 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg mb-4 sm:mb-6 mx-auto'>
-                  <span className='text-white text-lg sm:text-xl'>📞</span>
-                </div>
-                <h3 className='text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-900 dark:text-gray-100'>
-                  Phone Support
-                </h3>
-                <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-3 sm:mb-4 leading-relaxed'>
-                  Speak directly with our support team for immediate assistance
-                  with urgent matters.
-                </p>
-                <a
-                  href='tel:+11234567890'
-                  className='inline-flex items-center gap-2 text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 font-medium transition-colors duration-200 text-sm sm:text-base'
-                >
-                  +1 (123) 456-7890
-                  <span className='text-sm'>→</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Office */}
-            <div className='group relative bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-6 sm:p-8 rounded-xl sm:rounded-2xl shadow-xl border border-gray-100/50 dark:border-gray-700/50 hover:shadow-2xl transition-all duration-200 hover:-translate-y-1 text-center sm:col-span-2 lg:col-span-1'>
-              <div className='absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-sky-500/5 rounded-xl sm:rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-200'></div>
-              <div className='relative z-10'>
-                <div className='w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-500 via-sky-500 to-blue-500 rounded-lg sm:rounded-xl flex items-center justify-center shadow-lg mb-4 sm:mb-6 mx-auto'>
-                  <span className='text-white text-lg sm:text-xl'>📍</span>
-                </div>
-                <h3 className='text-lg sm:text-xl font-bold mb-3 sm:mb-4 text-gray-900 dark:text-gray-100'>
-                  Office Location
-                </h3>
-                <p className='text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-3 sm:mb-4 leading-relaxed'>
-                  Visit our headquarters for in-person consultations and
-                  partnership discussions.
-                </p>
-                <div className='text-sky-600 dark:text-sky-400 font-medium text-sm sm:text-base'>
-                  123 fake street,
-                  <br />
-                  India
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
-
-      {/* Support Hours & FAQ Section */}
-      <section className='py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-8 bg-gradient-to-br from-gray-50 via-white to-sky-50 dark:from-gray-900 dark:via-gray-800 dark:to-sky-900/20'>
-        <div className='max-w-4xl mx-auto'>
-          <div className='text-center mb-10 sm:mb-12 md:mb-16'>
-            <div className='inline-flex items-center gap-2 bg-sky-50 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 px-3 py-1 rounded-full text-xs sm:text-sm font-medium mb-4 sm:mb-6'>
-              <span className='w-1.5 h-1.5 bg-sky-500 dark:bg-sky-400 rounded-full'></span>
-              Support Information
-            </div>
-            <h2 className='text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-gray-900 dark:text-gray-100 px-2 sm:px-0'>
-              We&#39;re Here to{' '}
-              <span className='text-sky-600 dark:text-sky-400'>
-                Help
-              </span>
-            </h2>
-          </div>
-
-          <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8'>
-            {/* Support Hours */}
-            <div className='bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-lg border border-gray-100/50 dark:border-gray-700/50'>
-              <div className='flex items-center gap-3 mb-4'>
-                <div className='w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-500 rounded-md sm:rounded-lg flex items-center justify-center shadow-lg'>
-                  <span className='text-white text-xs sm:text-sm'>🕒</span>
-                </div>
-                <h3 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
-                  Support Hours
-                </h3>
-              </div>
-              <div className='space-y-2 text-sm sm:text-base text-gray-600 dark:text-gray-400'>
-                <div className='flex justify-between'>
-                  <span>Monday - Friday:</span>
-                  <span className='font-medium'>9:00 AM - 6:00 PM PST</span>
-                </div>
-                <div className='flex justify-between'>
-                  <span>Saturday:</span>
-                  <span className='font-medium'>10:00 AM - 4:00 PM PST</span>
-                </div>
-                <div className='flex justify-between'>
-                  <span>Sunday:</span>
-                  <span className='font-medium'>Closed</span>
-                </div>
-                <div className='mt-4 p-3 bg-sky-50 dark:bg-sky-900/30 rounded-lg'>
-                  <p className='text-xs sm:text-sm text-sky-700 dark:text-sky-300'>
-                    <strong>Email support:</strong> Available 24/7 with
-                    responses within 24 hours
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Quick Help */}
-            <div className='bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm p-4 sm:p-6 rounded-xl sm:rounded-2xl shadow-lg border border-gray-100/50 dark:border-gray-700/50'>
-              <div className='flex items-center gap-3 mb-4'>
-                <div className='w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-blue-500 via-sky-500 to-indigo-500 rounded-md sm:rounded-lg flex items-center justify-center shadow-lg'>
-                  <span className='text-white text-xs sm:text-sm'>❓</span>
-                </div>
-                <h3 className='text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100'>
-                  Quick Help
-                </h3>
-              </div>
-              <div className='space-y-3'>
-                <div className='p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg'>
-                  <h4 className='font-semibold text-gray-900 dark:text-gray-100 text-xs sm:text-sm mb-1'>
-                    Technical Issues
-                  </h4>
-                  <p className='text-xs text-gray-600 dark:text-gray-400'>
-                    App not working properly? Check our troubleshooting guide
-                    first.
-                  </p>
-                </div>
-                <div className='p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg'>
-                  <h4 className='font-semibold text-gray-900 dark:text-gray-100 text-xs sm:text-sm mb-1'>
-                    AI Features
-                  </h4>
-                  <p className='text-xs text-gray-600 dark:text-gray-400'>
-                    Questions about AI insights? Our AI documentation has
-                    answers.
-                  </p>
-                </div>
-                <div className='p-3 bg-gray-50 dark:bg-gray-700/50 rounded-lg'>
-                  <h4 className='font-semibold text-gray-900 dark:text-gray-100 text-xs sm:text-sm mb-1'>
-                    Account & Billing
-                  </h4>
-                 
-                  <p className='text-xs text-gray-600 dark:text-gray-400'>
-                    Account issues or billing questions? Contact us directly.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
   );
-};
-
-export default ContactPage;
+}

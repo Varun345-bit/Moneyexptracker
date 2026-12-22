@@ -1,101 +1,21 @@
 import Link from 'next/link';
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <footer className='relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-emerald-50 dark:from-gray-900 dark:via-gray-800 dark:to-emerald-900/20 border-t border-gray-100/50 dark:border-gray-700/50'>
-      {/* Gradient accent line */}
-      <div className='absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-400 via-sky-500 to-teal-500'></div>
-
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12'>
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-8 mb-8'>
-          {/* Logo and Tagline */}
-          <div className='text-center md:text-left'>
-            <div className='inline-flex items-center gap-2 mb-4'>
-              <div className='w-20 h-20 bg-gradient-to-br from-blue-700 via-sky-700 to-teal-500 rounded-full flex items-center justify-center shadow-lg'>
-                <img src= 'exp-tracker-high-resolution-logo-transparent (1).png' alt='logo' />
-              </div>
-              <h2 className='text-xl font-bold bg-gradient-to-r from-sky-300 via-sky-500 to-blue-600 bg-clip-text text-transparent'>
-              MoneyExpTracker
-              </h2>
-            </div>
-            <p className='text-gray-600 dark:text-gray-400 leading-relaxed max-w-sm'>
-              Intelligent financial management powered by AI. Track your
-              expenses, manage your budget, and gain insights into your spending
-              patterns.
-            </p>
-          </div>
-
-          {/* Navigation Links */}
-          <div className='text-center md:text-left'>
-            <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4'>
-              Quick Links
-            </h3>
-            <div className='flex flex-col space-y-3'>
-              <Link
-                href='/'
-                className='group inline-flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-blue-400 dark:hover:text-blue-400 text-sm font-medium transition-colors duration-200 hover:animate-bounce'
-              >
-                <span className='w-1.5 h-1.5 bg-blue-500 dark:bg-emerald-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200'></span>
-                Home
-              </Link>
-              <Link
-                href='/about'
-                className='group inline-flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-blue-400 dark:hover:text-blue-400 text-sm font-medium transition-colors duration-200 hover:animate-bounce'
-              >
-                <span className='w-1.5 h-1.5 bg-blue-500 dark:bg-emerald-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200'></span>
-                About
-              </Link>
-              <Link
-                href='/contact'
-                className='group inline-flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-blue-400 dark:hover:text-blue-400 text-sm font-medium transition-colors duration-200 hover:animate-bounce'
-              >
-                <span className='w-1.5 h-1.5 bg-blue-500 dark:bg-emerald-400 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200'></span>
-                Contact
-              </Link>
-            </div>
-          </div>
-
-          {/* Features */}
-          <div className='text-center md:text-left'>
-            <h3 className='text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4'>
-              Features
-            </h3>
-            <div className='space-y-3'>
-              <div className='flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm'>
-                AI-Powered Insights
-              </div>
-              <div className='flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm'>
-                Smart Categorization
-              </div>
-              <div className='flex items-center gap-3 text-gray-600 dark:text-gray-400 text-sm'>
-                Analytics Dashboard
-              </div>
-            </div>
-          </div>
+    <footer className='border-t border-black/15 dark:border-white/15 bg-[#CFF0DF] dark:bg-[#07100E] text-[#10261F] dark:text-white'>
+      <div className='mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:justify-between'>
+        <div>
+          <p className='flex items-center gap-2 text-xl font-extrabold'><img src='/exp-tracker-high-resolution-logo-transparent%20(1).png' alt='Moneyexp logo' className='h-10 w-auto' />
+          <span>Money<span className='text-[#0F7A55] dark:text-[#3DDCB0]'>exp</span></span></p>
+          <p className='mt-2 text-sm text-[#10261F]/60 dark:text-white/60'>Know where your money goes.</p>
         </div>
-
-        {/* Divider */}
-        <div className='w-full h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-700 to-transparent mb-8'></div>
-
-        {/* Copyright and Social */}
-        <div className='flex flex-col md:flex-row justify-between items-center'>
-          <div className='text-center md:text-left mb-4 md:mb-0'>
-            <p className='text-gray-500 dark:text-gray-400 text-sm'>
-              © {new Date().getFullYear()} MoneyExpTracker. All rights
-              reserved.
-            </p>
-          </div>
-
-          <div className='flex items-center gap-4'>
-            <div className='inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-medium'>
-              <span className='w-1.5 h-1.5 bg-blue-500 dark:bg-emerald-400 rounded-full animate-pulse'></span>
-              Made by varun
-            </div>
-          </div>
+        <div className='flex gap-6 font-bold'>
+          <Link href='/' className='hover:text-[#0F7A55] dark:hover:text-[#3DDCB0]'>Home</Link>
+          <Link href='/contact' className='hover:text-[#0F7A55] dark:hover:text-[#3DDCB0]'>Contact</Link>
+          <a href='https://github.com/Varun345-bit' target='_blank' rel='noreferrer' className='hover:text-[#0F7A55] dark:hover:text-[#3DDCB0]'>GitHub</a>
         </div>
       </div>
+      <p className='border-t border-black/10 dark:border-white/10 py-4 text-center text-xs text-[#10261F]/60 dark:text-white/50'>© {new Date().getFullYear()} Moneyexp Tracker</p>
     </footer>
   );
-};
-
-export default Footer;
+}
