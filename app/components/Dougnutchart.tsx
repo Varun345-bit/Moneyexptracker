@@ -1,3 +1,4 @@
+import { Money } from '../lib/currency';
 import getRecords from '@/app/actions/getRecords';
 import DoughnutChart from '@/app/components/DonetChart';
 import BudgetCalculator from '@/app/components/BudgetCalculator';
@@ -61,7 +62,7 @@ const RecordChart = async () => {
           <div className="p-4 bg-red-50 dark:bg-red-900/30 rounded-xl shadow text-center w-full">
             <p className="text-sm text-gray-600 dark:text-gray-400">Total Expenses</p>
             <p className="text-2xl font-bold text-red-600 dark:text-red-400">
-              ${totalExpenses.toLocaleString()}
+              <Money value={totalExpenses} />
             </p>
           </div>
           <br />

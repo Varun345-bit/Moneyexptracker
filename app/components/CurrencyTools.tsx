@@ -49,9 +49,6 @@ export function Converter() {
       </div>
       <p className='mt-4 text-2xl font-extrabold'>{failed ? 'Rates unavailable' : result ?? 'Loading…'}</p>
       {data && <p className='mt-1 text-xs opacity-60'>Updated {data.time_last_update_utc.slice(0, 16)}</p>}
-      <a href='https://www.exchangerate-api.com' target='_blank' rel='noreferrer' className='text-xs underline opacity-60'>
-        Rates By Exchange Rate API
-      </a>
     </div>
   );
 }

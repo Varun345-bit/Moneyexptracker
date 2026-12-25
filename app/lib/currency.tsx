@@ -9,8 +9,15 @@ export function getCurrency() {
   return document.cookie.match(/(?:^|; )currency=([A-Z]{3})/)?.[1] ?? 'INR';
 }
 
+export const SYMBOLS: Record<string, string> = {
+  INR: '₹', USD: '$', EUR: '€', GBP: '£', AED: 'د.إ', SGD: 'S$', JPY: '¥',
+};
+
 export function money(value: number, code = getCurrency()) {
-  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: code }).format(value);
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: code })
+    .formatToParts(value)
+    .map((p) => (p.type === 'currency' ? SYMBOLS[code] : p.value))
+    .join('');
 }
 
 const listeners = new Set<() => void>();

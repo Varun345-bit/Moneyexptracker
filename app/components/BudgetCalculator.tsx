@@ -1,4 +1,5 @@
 'use client';
+import { Money } from '../lib/currency';
 
 import { useState } from 'react';
 
@@ -32,7 +33,7 @@ export default function BudgetCalculator({ defaultIncome = 0, defaultExpenses }:
       <div className="mb-4">
         <p className="text-sm text-gray-600 dark:text-gray-400">Total Expenses</p>
         <p className="text-lg font-bold text-red-600 dark:text-red-400">
-          ${defaultExpenses.toLocaleString()}
+          <Money value={defaultExpenses} />
         </p>
       </div>
 
@@ -44,7 +45,7 @@ export default function BudgetCalculator({ defaultIncome = 0, defaultExpenses }:
             balance >= 0 ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"
           }`}
         >
-          ${balance.toLocaleString()}
+          <Money value={balance} />
         </p>
       </div>
     </div>

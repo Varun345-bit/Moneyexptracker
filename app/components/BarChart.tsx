@@ -1,6 +1,6 @@
 'use client';
 
-import { money } from '../lib/currency';
+import { getCurrency, money } from '../lib/currency';
 import { Bar } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -202,7 +202,7 @@ const BarChart = ({ records }: { records: Record[] }) => {
       y: {
         title: {
           display: true,
-          text: 'Amount ($)',
+          text: `Amount (${getCurrency()})`,
           font: {
             size: isMobile ? 12 : 16, // Smaller font on mobile
             weight: 'bold' as const,
