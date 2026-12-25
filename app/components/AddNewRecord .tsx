@@ -160,14 +160,13 @@ const AddRecord = () => {
         <div className='grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 p-3 sm:p-4 bg-gradient-to-r from-green-50/50 to-emerald-50/50 dark:from-green-900/10 dark:to-emerald-900/10 rounded-xl border border-green-100/50 dark:border-green-800/50'>
           {/* Category Selection */}
           <div className='space-y-1.5'>
-            <label
+                        <label
               htmlFor='category'
               className='flex items-center gap-2 text-xs font-semibold text-gray-700 dark:text-gray-300 tracking-wide'
             >
-              <span className='w-1.5 h-1.5 bg-blue-500 rounded-full'></span>
               Category
               <span className='text-xs text-gray-400 dark:text-gray-500 ml-2 font-normal hidden sm:inline'>
-                Use the ✨ button above <br/> for AI suggestions
+                Use the ✨ button above <br /> for AI suggestions
               </span>
             </label>
             <select
@@ -175,52 +174,55 @@ const AddRecord = () => {
               name='category'
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className='w-full px-3 py-2.5 bg-white/70 dark:bg-gray-800/70 border-2 border-gray-200/80 dark:border-gray-700/80 rounded-xl focus:ring-2 focus:ring-emerald-500/30 focus:bg-white dark:focus:bg-gray-700/90 focus:border-emerald-400 dark:focus:border-emerald-400 text-gray-900 dark:text-gray-100 cursor-pointer text-sm shadow-sm hover:shadow-md transition-all duration-200'
+              className='w-full px-3 py-2.5 bg-white/70 dark:bg-gray-800/70 border-2 border-gray-200/80 dark:border-gray-700/80 rounded-xl focus:ring-2 focus:ring-emerald-500/30 focus:bg-white dark:focus:bg-gray-700/90 focus:border-emerald-400 dark:focus:border-emerald-400 text-gray-900 dark:text-gray-100 cursor-pointer text-sm shadow-sm hover:shadow-md transition-all duration-200 [color-scheme:light] dark:[color-scheme:dark]'
               required
             >
               <option
                 value=''
                 disabled
-                className='text-gray-400 dark:text-gray-600'
+                className='bg-white text-gray-400 dark:bg-gray-800 dark:text-gray-500'
               >
                 Select category...
               </option>
-              <option value='Food' className='text-gray-900 dark:text-gray-100'>
+              <option
+                value='Food'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
+              >
                 🍔 Food & Dining
               </option>
               <option
                 value='Transportation'
-                className='text-gray-900 dark:text-gray-100'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
               >
                 🚗 Transportation
               </option>
               <option
                 value='Shopping'
-                className='text-gray-900 dark:text-gray-100'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
               >
                 🛒 Shopping
               </option>
               <option
                 value='Entertainment'
-                className='text-gray-900 dark:text-gray-100'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
               >
                 🎬 Entertainment
               </option>
               <option
                 value='Bills'
-                className='text-gray-900 dark:text-gray-100'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
               >
                 💡 Bills & Utilities
               </option>
               <option
                 value='Healthcare'
-                className='text-gray-900 dark:text-gray-100'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
               >
                 🏥 Healthcare
               </option>
               <option
                 value='Other'
-                className='text-gray-900 dark:text-gray-100'
+                className='bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100'
               >
                 📦 Other
               </option>
