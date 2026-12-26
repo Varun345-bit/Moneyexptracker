@@ -100,26 +100,20 @@ const BarChart = ({ records }: { records: Record[] }) => {
   const aggregatedData = aggregateByDate(records);
 
   // Get color based on amount (since we're aggregating multiple categories)
+  const average =
+    aggregatedData.reduce((sum, item) => sum + item.amount, 0) /
+    (aggregatedData.length || 1);
+
   const getAmountColor = (amount: number) => {
-    if (amount > 200)
-      return {
-        bg: isDark ? 'rgba(255, 99, 132, 0.3)' : 'rgba(255, 99, 132, 0.2)',
-        border: isDark ? 'rgba(255, 99, 132, 0.8)' : 'rgba(255, 99, 132, 1)',
-      }; // Red for high spending
-    if (amount > 100)
-      return {
-        bg: isDark ? 'rgba(255, 206, 86, 0.3)' : 'rgba(255, 206, 86, 0.2)',
-        border: isDark ? 'rgba(255, 206, 86, 0.8)' : 'rgba(255, 206, 86, 1)',
-      }; // Yellow for medium spending
-    if (amount > 50)
-      return {
-        bg: isDark ? 'rgba(54, 162, 235, 0.3)' : 'rgba(54, 162, 235, 0.2)',
-        border: isDark ? 'rgba(54, 162, 235, 0.8)' : 'rgba(54, 162, 235, 1)',
-      }; // Blue for moderate spending
+    let rgb = '75, 192, 192'; // Green: half the average or less
+    if (amount > average * 1.5) rgb = '255, 99, 132'; // Red: far above average
+    else if (amount > average) rgb = '255, 206, 86'; // Yellow: above average
+    else if (amount > average * 0.5) rgb = '54, 162, 235'; // Blue: up to average
+
     return {
-      bg: isDark ? 'rgba(75, 192, 192, 0.3)' : 'rgba(75, 192, 192, 0.2)',
-      border: isDark ? 'rgba(75, 192, 192, 0.8)' : 'rgba(75, 192, 192, 1)',
-    }; // Green for low spending
+      bg: `rgba(${rgb}, ${isDark ? 0.3 : 0.2})`,
+      border: `rgba(${rgb}, ${isDark ? 0.8 : 1})`,
+    };
   };
 
   // Prepare data for the chart
