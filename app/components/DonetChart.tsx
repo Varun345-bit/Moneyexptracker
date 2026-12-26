@@ -1,45 +1,29 @@
 'use client';
-import { money } from '../lib/currency';
 import { Doughnut } from 'react-chartjs-2';
-import {
-  Chart as ChartJS,
-  ArcElement,
-  Tooltip,
-  Legend,
-  TooltipItem,
-} from 'chart.js';
+import { Chart as ChartJS, ArcElement, Tooltip, TooltipItem } from 'chart.js';
 import { Record } from '@/types/Records';
+import { money } from '../lib/currency';
 
-// Register chart.js modules
-ChartJS.register(ArcElement, Tooltip, Legend);
+ChartJS.register(ArcElement, Tooltip);
+
+const COLORS = [
+  '#f87171', '#60a5fa', '#34d399', '#fbbf24',
+  '#a78bfa', '#f472b6', '#38bdf8', '#fb923c',
+];
 
 const DoughnutChart = ({ records }: { records: Record[] }) => {
-  // Group amounts by category
-  const categoryTotals: { [key: string]: number } = {};
-
-  records.forEach((record) => {
-    if (!categoryTotals[record.category]) {
-      categoryTotals[record.category] = 0;
-    }
-    categoryTotals[record.category] += record.amount;
+  const totals: { [key: string]: number } = {};
+  records.forEach((r) => {
+    totals[r.category] = (totals[r.category] || 0) + r.amount;
   });
+  const labels = Object.keys(totals);
 
   const data = {
-    labels: Object.keys(categoryTotals),
+    labels,
     datasets: [
       {
-        label: 'Expenses by Category',
-        data: Object.values(categoryTotals),
-        backgroundColor: [
-          '#f87171', // red
-          '#60a5fa', // blue
-          '#34d399', // green
-          '#fbbf24', // yellow
-          '#a78bfa', // purple
-          '#f472b6', // pink
-          '#38bdf8', // sky
-          '#fb923c', // orange
-        ],
+        data: Object.values(totals),
+        backgroundColor: COLORS,
         borderColor: '#fff',
         borderWidth: 2,
       },
@@ -48,27 +32,33 @@ const DoughnutChart = ({ records }: { records: Record[] }) => {
 
   const options = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
-      legend: {
-        position: 'bottom' as const,
-        labels: {
-          color: 'lightgray', // dark gray for light mode
-        },
-      },
+      legend: { display: false },
       tooltip: {
         callbacks: {
-          label: (tooltipItem: TooltipItem<'doughnut'>) => {
-            const value = tooltipItem.raw as number;
-            return ` ${money(value)}`;
-          },
+          label: (item: TooltipItem<'doughnut'>) => ` ${money(item.raw as number)}`,
         },
       },
     },
   };
 
   return (
-    <div className="w-full max-w-md mx-auto">
-      <Doughnut data={data} options={options} />
+    <div className='w-full max-w-md mx-auto'>
+      <div className='relative h-64 sm:h-72'>
+        <Doughnut data={data} options={options} />
+      </div>
+      <ul className='mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm'>
+        {labels.map((label, i) => (
+          <li key={label} className='flex items-center gap-2'>
+            <span
+              className='h-3 w-3 rounded-full'
+              style={{ backgroundColor: COLORS[i % COLORS.length] }}
+            />
+            {label}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
